@@ -1,4 +1,5 @@
 import React from "react";
+import { motion } from "framer-motion";
 import { FiPenTool, FiMonitor, FiFileText } from "react-icons/fi";
 import { FaFigma } from "react-icons/fa6";
 
@@ -57,61 +58,141 @@ const Services = () => {
     },
   ];
 
+  const containerVariants = {
+    hidden: { opacity: 0 },
+    visible: {
+      opacity: 1,
+      transition: {
+        staggerChildren: 0.12,
+        delayChildren: 0.08,
+      },
+    },
+  };
+
+  const fadeUpVariants = {
+    hidden: { opacity: 0, y: 24 },
+    visible: {
+      opacity: 1,
+      y: 0,
+      transition: { duration: 0.7, ease: [0.16, 1, 0.3, 1] },
+    },
+  };
+
+  const cardVariants = {
+    hidden: { opacity: 0, y: 28 },
+    visible: {
+      opacity: 1,
+      y: 0,
+      transition: { duration: 0.65, ease: [0.16, 1, 0.3, 1] },
+    },
+  };
+
+  const lineDrawVariants = {
+    hidden: { scaleX: 0 },
+    visible: {
+      scaleX: 1,
+      transition: { duration: 0.8, ease: [0.16, 1, 0.3, 1] },
+    },
+  };
+
   return (
-    <section className="relative min-h-screen w-full bg-[#f7f4ed] text-[#211e1a]  px-5 sm:px-8 md:px-12 lg:px-16 py-10 md:py-12">
+    <section className="relative min-h-screen w-full bg-[#f7f4ed] text-[#211e1a] px-5 sm:px-8 md:px-12 lg:px-16 py-10 md:py-12 overflow-hidden">
       <div className="max-w-[1200px] mx-auto">
-        <div className="mb-7">
-          <h2 className="font-serif text-3xl lg:text-4xl tracking-tight uppercase">
+        {/* SERVICES HEADER */}
+        <motion.div
+          variants={containerVariants}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.2 }}
+          className="mb-7"
+        >
+          <motion.h2
+            variants={fadeUpVariants}
+            className="font-serif text-3xl lg:text-4xl tracking-tight uppercase"
+          >
             MY SERVICES
-          </h2>
+          </motion.h2>
 
-          <p className="font-serif italic text-gray-500 text-base sm:text-lg">
+          <motion.p
+            variants={fadeUpVariants}
+            className="font-serif italic text-gray-500 text-base sm:text-lg"
+          >
             How I can help you build something great.
-          </p>
-        </div>
+          </motion.p>
+        </motion.div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+        {/* SERVICES GRID */}
+        <motion.div
+          variants={containerVariants}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.15 }}
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"
+        >
           {services.map((service, index) => (
-            <div
+            <motion.div
               key={index}
-              className="border border-[#e6e0d6] rounded-md p-4 sm:p-5 min-h-[150px] hover:border-[#456b5d] transition-all duration-300"
+              variants={cardVariants}
+              whileHover={{
+                y: -5,
+                backgroundColor: "rgba(255, 255, 255, 0.55)",
+              }}
+              transition={{ type: "spring", stiffness: 350, damping: 25 }}
+              className="group border border-[#e6e0d6] rounded-md p-4 sm:p-5 min-h-[150px] hover:border-[#456b5d] hover:shadow-md transition-colors duration-300"
             >
-              <div className="w-10 h-10 rounded-full bg-[#204c3d] text-[#f7f4ed] flex items-center justify-center mb-3 text-xl">
+              <div className="w-10 h-10 rounded-full bg-[#204c3d] text-[#f7f4ed] flex items-center justify-center mb-3 text-xl transition-transform duration-300 group-hover:scale-110 group-hover:rotate-3">
                 {service.icon}
               </div>
 
-              <h3 className="text-[17px] lg:text-xl font-semibold mb-2">
+              <h3 className="text-[17px] lg:text-xl font-semibold mb-2 group-hover:text-[#204c3d] transition-colors">
                 {service.title}
               </h3>
 
-              <p className="text-[17px] leading-5 lg:text-[15px] lg:leading-5 text-black">
+              <p className="text-[16px] leading-5 lg:text-[15px] lg:leading-5 text-black/80">
                 {service.description}
               </p>
-            </div>
+            </motion.div>
           ))}
-        </div>
+        </motion.div>
 
+        {/* PRINCIPLES SECTION */}
         <div className="mt-16 md:mt-20 lg:mt-24">
-          <div className="mb-8">
+          <motion.div
+            variants={fadeUpVariants}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.2 }}
+            className="mb-8"
+          >
             <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl leading-[1.1] uppercase tracking-tight max-w-3xl">
               GOOD DESIGN ISN'T JUST
               <br />
-              BEAUTIFUL.
+              BEAUTIFUL.{" "}
               <span className="italic font-normal text-[#456b5d]">
                 IT SHOULD FEEL OBVIOUS.
               </span>
             </h2>
-          </div>
+          </motion.div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
+          <motion.div
+            variants={containerVariants}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.15 }}
+            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8"
+          >
             {principles.map((item, index) => (
-              <div key={index}>
+              <motion.div key={index} variants={cardVariants}>
                 <div className="flex items-center gap-2 mb-3">
-                  <span className="lg:text-[18px] tracking-widest text-[#456b5d]">
+                  <span className="lg:text-[18px] tracking-widest text-[#456b5d] font-medium">
                     {item.number}
                   </span>
 
-                  <div className="h-px flex-1 bg-gray-300"></div>
+                  <motion.div
+                    variants={lineDrawVariants}
+                    style={{ originX: 0 }}
+                    className="h-px flex-1 bg-gray-300"
+                  />
                 </div>
 
                 <h3 className="text-xl font-bold mb-3 tracking-tight">
@@ -121,9 +202,9 @@ const Services = () => {
                 <p className="text-[16px] lg:text-[15px] leading-5 text-gray-600">
                   {item.description}
                 </p>
-              </div>
+              </motion.div>
             ))}
-          </div>
+          </motion.div>
         </div>
       </div>
     </section>
