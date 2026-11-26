@@ -142,7 +142,6 @@ const Beyond = () => {
 
   return (
     <>
-      {/* BEYOND THE PIXELS (VALUES) */}
       <section className="relative min-h-screen w-full overflow-hidden bg-[#1b1815] px-5 py-14 md:px-12 lg:px-16">
         <div className="mx-auto max-w-[1250px]">
           <motion.div
@@ -154,14 +153,14 @@ const Beyond = () => {
           >
             <motion.p
               variants={fadeUpVariants}
-              className="mb-2 text-[14px] font-medium uppercase tracking-[3px] text-[#77716b]"
+              className="mb-2 text-[14px] font-medium text-center lg:text-start uppercase tracking-[3px] text-[#77716b]"
             >
               The Human Side
             </motion.p>
 
             <motion.h2
               variants={fadeUpVariants}
-              className="font-serif text-3xl font-medium uppercase leading-none text-[#f4f0e9] sm:text-4xl md:text-5xl"
+              className="font-serif text-center lg:text-start text-3xl font-medium uppercase leading-none text-[#f4f0e9] sm:text-4xl md:text-5xl"
             >
               Beyond The{" "}
               <span className="font-serif italic text-[#2f8065]">Pixels.</span>
@@ -200,7 +199,6 @@ const Beyond = () => {
         </div>
       </section>
 
-      {/* TESTIMONIALS */}
       <section className="w-full overflow-hidden bg-[#f6f2ea] px-5 py-14 md:px-14 lg:px-16">
         <div className="mx-auto max-w-[1250px]">
           <motion.h2
@@ -208,7 +206,7 @@ const Beyond = () => {
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true, amount: 0.2 }}
-            className="mb-10 font-serif text-3xl font-medium uppercase leading-tight text-[#201d19] sm:text-4xl md:text-5xl"
+            className="mb-10 font-serif text-center lg:text-start text-3xl font-medium uppercase leading-tight text-[#201d19] sm:text-4xl md:text-5xl"
           >
             What People{" "}
             <span className="font-serif italic font-normal text-[#315a49]">

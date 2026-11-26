@@ -98,7 +98,6 @@ const Services = () => {
   return (
     <section className="relative min-h-screen w-full bg-[#f7f4ed] text-[#211e1a] px-5 sm:px-8 md:px-12 lg:px-16 py-10 md:py-12 overflow-hidden">
       <div className="max-w-[1200px] mx-auto">
-        {/* SERVICES HEADER */}
         <motion.div
           variants={containerVariants}
           initial="hidden"
@@ -108,20 +107,19 @@ const Services = () => {
         >
           <motion.h2
             variants={fadeUpVariants}
-            className="font-serif text-3xl lg:text-4xl tracking-tight uppercase"
+            className="font-serif text-3xl text-center lg:text-start lg:text-4xl tracking-tight uppercase"
           >
             MY SERVICES
           </motion.h2>
 
           <motion.p
             variants={fadeUpVariants}
-            className="font-serif italic text-gray-500 text-base sm:text-lg"
+            className="font-serif italic text-gray-500 text-[18px] text-center lg:text-start  lg:text-lg"
           >
             How I can help you build something great.
           </motion.p>
         </motion.div>
 
-        {/* SERVICES GRID */}
         <motion.div
           variants={containerVariants}
           initial="hidden"
@@ -155,7 +153,6 @@ const Services = () => {
           ))}
         </motion.div>
 
-        {/* PRINCIPLES SECTION */}
         <div className="mt-16 md:mt-20 lg:mt-24">
           <motion.div
             variants={fadeUpVariants}
@@ -164,10 +161,10 @@ const Services = () => {
             viewport={{ once: true, amount: 0.2 }}
             className="mb-8"
           >
-            <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl leading-[1.1] uppercase tracking-tight max-w-3xl">
+            <h2 className="font-serif text-2xl text-center lg:text-start lg:text-4xl md:text-3xl leading-[1.4] uppercase tracking-tight max-w-3xl">
               GOOD DESIGN ISN'T JUST
               <br />
-              BEAUTIFUL.{" "}
+              BEAUTIFUL.
               <span className="italic font-normal text-[#456b5d]">
                 IT SHOULD FEEL OBVIOUS.
               </span>

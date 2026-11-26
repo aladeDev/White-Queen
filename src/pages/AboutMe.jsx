@@ -77,7 +77,6 @@ const AboutMe = () => {
       className="min-h-screen w-full bg-[#F7F3EC99] flex justify-center items-center px-6 sm:px-12 lg:px-15 py-20 lg:py-25 overflow-hidden"
     >
       <div className="flex flex-col justify-center lg:flex-row gap-14 lg:gap-57 w-full max-w-6xl">
-        {/* LEFT CONTENT */}
         <motion.div
           variants={leftColumnVariants}
           initial="hidden"
@@ -87,31 +86,28 @@ const AboutMe = () => {
         >
           <motion.p
             variants={fadeUpVariants}
-            className="text-[10px] lg:text-[14px] tracking-[3px] mb-2 font-semibold uppercase text-[#1B4332]"
+            className="text-[10px] hidden lg:block lg:text-[14px] tracking-[3px] mb-2 font-semibold uppercase text-[#1B4332]"
           >
             About Me
           </motion.p>
 
           <motion.h1
             variants={fadeUpVariants}
-            className="font-serif text-4xl lg:text-6xl md:text-4xl uppercase leading-[0.98] tracking-tight text-[#1C1814]"
+            className="font-serif text-3xl text-center lg:text-start lg:text-6xl md:text-4xl uppercase leading-[0.98] tracking-tight text-[#1C1814]"
           >
-            More Than A
-            <br />
-            Designer,
+            More Than A Designer,
           </motion.h1>
 
           <motion.p
             variants={fadeUpVariants}
-            className="font-serif italic text-3xl sm:text-4xl text-[#1B4332] mt-1"
+            className="font-serif italic text-center lg:text-start text-3xl sm:text-4xl text-[#1B4332] mt-1"
           >
             I'm a problem solver.
           </motion.p>
 
-          {/* Interactive Skill Tags */}
           <motion.div
             variants={skillContainerVariants}
-            className="flex flex-wrap gap-2 mt-8 max-w-[430px]"
+            className="lg:flex lg:flex-wrap gap-2 mt-8 grid grid-cols-2  max-w-[430px]"
           >
             {[
               "UI/UX Design",
@@ -130,7 +126,7 @@ const AboutMe = () => {
                   backgroundColor: "rgba(27, 67, 50, 0.05)",
                 }}
                 transition={{ type: "spring", stiffness: 400, damping: 25 }}
-                className="border border-[#DDD8CF] px-3 py-2 text-[10px] lg:text-[11px] uppercase tracking-wide text-[#6B6560] cursor-default transition-colors"
+                className="border border-[#DDD8CF] px-3 py-2 text-[12px] lg:text-[13px] uppercase tracking-wide text-[#6B6560] cursor-default transition-colors"
               >
                 {skill}
               </motion.span>
@@ -139,7 +135,7 @@ const AboutMe = () => {
 
           <motion.p
             variants={fadeUpVariants}
-            className="text-[#00000099] text-sm lg:text-base leading-[1.5] mt-9 max-w-[410px]"
+            className="text-black text-[16px] lg:text-base leading-[1.5] mt-9 max-w-[410px]"
           >
             I’m a multidisciplinary creative from Nigeria working at the
             intersection of design, technology, and human understanding. With a
@@ -150,9 +146,7 @@ const AboutMe = () => {
           </motion.p>
         </motion.div>
 
-        {/* RIGHT CONTENT */}
         <div className="mx-auto lg:mx-0 w-full max-w-[435px]">
-          {/* IMAGE WITH ENTRANCE & SUBTLE HOVER ZOOM */}
           <motion.div
             variants={imageRevealVariants}
             initial="hidden"
@@ -174,7 +168,6 @@ const AboutMe = () => {
             </div>
           </motion.div>
 
-          {/* STAGGERED INFO GRID */}
           <motion.div
             variants={factsContainerVariants}
             initial="hidden"
@@ -188,10 +181,10 @@ const AboutMe = () => {
                 variants={fadeUpVariants}
                 className="border-b border-[#DED9CF] pb-3"
               >
-                <p className="text-[9px] uppercase tracking-[1.5px] text-[#99938B] mb-1">
+                <p className="text-[15px] uppercase tracking-[1.5px] text-[#99938B] mb-1">
                   {fact.label}
                 </p>
-                <h3 className="text-xs sm:text-sm text-[#25221F]">
+                <h3 className="text-[17px] lg:text-sm text-black">
                   {fact.value}
                 </h3>
               </motion.div>

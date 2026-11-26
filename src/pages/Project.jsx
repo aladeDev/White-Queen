@@ -1,18 +1,29 @@
 import React from "react";
 import { motion } from "framer-motion";
+import { FaArrowUpRightFromSquare } from "react-icons/fa6";
+import assets from "../assets/assets";
 
 const projects = [
   {
     title: "GOB4Bill",
-    image: "/project1.png",
+    about:
+      "Go4Bill is a digital banking and financial services platform that allows users to fund their wallets, send money, pay bills, purchase airtime and data, and access other essential financial services – all from one secure and convenient platform.",
+    image: assets.go4bill,
+    link: "https://www.go4billapp.com/",
   },
   {
-    title: "Pheeky Hair Place",
-    image: "/project2.png",
+    title: "Payfleet",
+    about:
+      "payfleet is a payroll is the heartbeat of every company, yet the tools used to manage it were stuck in the past. We witnessed founders spending hours navigating fragmented legacy systems and confusing tax compliance rules across different borders.",
+    image: assets.payfleet,
+    link: "https://payfleet.com.ng/",
   },
   {
-    title: "My Portfolio",
-    image: "",
+    title: "Abrakaeye",
+    about:
+      "Abrakaeye is a modern digital banking platform designed to provide users with a seamless and secure financial experience. It offers convenient wallet management, fund transfers, deposit and withdrawal services, and an intuitive dashboard for managing financial activities with ease.",
+    image: assets.abrakaeye,
+    link: "https://abrakaeye.com/",
   },
 ];
 
@@ -88,7 +99,6 @@ const Project = () => {
 
   return (
     <div id="project" className="w-full overflow-hidden">
-      {/* PROJECTS SECTION */}
       <section className="bg-[#1c1713] px-5 sm:px-8 md:px-12 lg:px-16 pt-10 pb-12">
         <div className="max-w-7xl mx-auto">
           <motion.div
@@ -106,7 +116,7 @@ const Project = () => {
 
             <motion.h2
               variants={fadeUpVariants}
-              className="font-serif text-3xl sm:text-4xl text-[#f5f0e8] uppercase mb-5"
+              className="font-serif text-center lg:text-start text-3xl sm:text-4xl text-[#f5f0e8] uppercase mb-5"
             >
               My Latest Project
             </motion.h2>
@@ -117,38 +127,55 @@ const Project = () => {
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true, amount: 0.15 }}
-            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"
+            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"
           >
             {projects.map((project, index) => (
               <motion.div
                 key={index}
                 variants={cardVariants}
-                whileHover={{ y: -6 }}
-                whileTap={{ scale: 0.98 }}
-                transition={{ type: "spring", stiffness: 350, damping: 25 }}
-                className="bg-[#f6f2ea] rounded-md overflow-hidden min-h-[240px] sm:min-h-[260px] group cursor-pointer shadow-md hover:shadow-xl hover:shadow-black/40 transition-shadow duration-300"
+                whileHover={{ y: -7 }}
+                transition={{ type: "spring", stiffness: 300, damping: 22 }}
+                className="group overflow-hidden rounded-md bg-[#f6f2ea] shadow-sm hover:shadow-xl hover:shadow-black/10 transition-all duration-300"
               >
-                <div className="h-[145px] sm:h-[155px] overflow-hidden bg-[#d9d9d9] relative">
+                <div className="relative h-[210px] sm:h-[220px] overflow-hidden bg-[#e5e0d7]">
                   {project.image ? (
                     <img
                       src={project.image}
                       alt={project.title}
-                      className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+                      className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                     />
                   ) : (
-                    <div className="w-full h-full bg-[#d9d9d9] flex items-center justify-center text-[10px] tracking-widest uppercase text-[#29231e]/40">
+                    <div className="w-full h-full flex items-center justify-center text-xs tracking-widest uppercase text-[#29231e]/40">
                       Preview Coming Soon
                     </div>
                   )}
+
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
                 </div>
 
-                <div className="p-5 flex items-center justify-between">
-                  <h3 className="text-[12px] font-medium text-[#29231e] group-hover:text-[#1B4332] transition-colors">
-                    {project.title}
-                  </h3>
-                  <span className="text-xs text-[#29231e]/40 group-hover:text-[#1B4332] group-hover:translate-x-1 transition-all duration-300">
-                    →
-                  </span>
+                <div className="p-5">
+                  <div className="flex items-start justify-between gap-3 mb-3">
+                    <h2 className="text-lg font-semibold text-[#29231e] group-hover:text-[#1B4332] transition-colors">
+                      {project.title}
+                    </h2>
+                  </div>
+
+                  <p className="text-sm leading-6 text-[#29231e]/65 line-clamp-3 mb-5">
+                    {project.about}
+                  </p>
+
+                  <div className="flex items-center justify-between border-t border-[#29231e]/10 pt-4">
+                    <a
+                      href={project.link}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={(e) => e.stopPropagation()}
+                      className="inline-flex items-center gap-2 rounded-md bg-[#1B4332] px-4 py-2.5 text-xs font-medium text-white hover:bg-[#245a43] transition-all duration-300"
+                    >
+                      Live Demo
+                      <FaArrowUpRightFromSquare className="text-[10px]" />
+                    </a>
+                  </div>
                 </div>
               </motion.div>
             ))}
@@ -156,7 +183,6 @@ const Project = () => {
         </div>
       </section>
 
-      {/* PROCESS SECTION */}
       <section
         id="services"
         className="bg-[#f7f4ed] px-5 sm:px-8 md:px-12 lg:px-16 py-16 sm:py-20"
@@ -171,14 +197,14 @@ const Project = () => {
           >
             <motion.h2
               variants={fadeUpVariants}
-              className="font-serif text-2xl lg:text-3xl sm:text-4xl text-[#211c18] uppercase leading-tight"
+              className="font-serif text-2xl text-center lg:text-start lg:text-3xl sm:text-4xl text-[#211c18] uppercase leading-tight"
             >
               The Process Behind The
             </motion.h2>
 
             <motion.h3
               variants={fadeUpVariants}
-              className="font-serif italic text-2xl sm:text-3xl text-[#214d3d] uppercase leading-tight"
+              className="font-serif italic text-center lg:text-start text-2xl sm:text-3xl text-[#214d3d] uppercase leading-tight"
             >
               Pixels
             </motion.h3>

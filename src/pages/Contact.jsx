@@ -1,33 +1,20 @@
-
-import React from "react";
+import React, { useState, useEffect } from "react";
 import { FaPhone, FaEnvelope, FaLocationDot } from "react-icons/fa6";
 import { useForm } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
 import * as yup from "yup";
 import { motion } from "framer-motion";
-
+import emailjs from "@emailjs/browser";
 
 const contactSchema = yup.object({
-  firstName: yup
-    .string()
-    .trim()
-    .required("First name is required"),
-
-  lastName: yup
-    .string()
-    .trim()
-    .required("Last name is required"),
-
+  firstName: yup.string().trim().required("First name is required"),
+  lastName: yup.string().trim().required("Last name is required"),
   email: yup
     .string()
     .trim()
     .email("Enter a valid email address")
     .required("Email address is required"),
-
-  service: yup
-    .string()
-    .required("Please select a service"),
-
+  service: yup.string().required("Please select a service"),
   message: yup
     .string()
     .trim()
@@ -35,7 +22,6 @@ const contactSchema = yup.object({
     .required("Please enter your message"),
 });
 
-// Animation variants
 const fadeUp = {
   hidden: { opacity: 0, y: 35 },
   visible: {
@@ -44,6 +30,31 @@ const fadeUp = {
     transition: { duration: 0.7, ease: "easeOut" },
   },
 };
+
+const contactItems = [
+  {
+    icon: <FaPhone />,
+    label: "PHONE",
+    value: "+234 811 878 5193",
+    link: "https://wa.me/2348118785193",
+  },
+  {
+    icon: <FaEnvelope />,
+    label: "EMAIL",
+    value: "whitequeenprecious1@gmail.com",
+    link: `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(
+      "whitequeenprecious1@gmail.com",
+    )}`,
+  },
+  {
+    icon: <FaLocationDot />,
+    label: "ADDRESS",
+    value: "No 33,Olorunlowu street, Obantoko, Abeokuta Ogun-state.",
+    link: `https://maps.app.goo.gl/AKKPRo6DrVNYkUQt5=${encodeURIComponent(
+      "Your Location",
+    )}`,
+  },
+];
 
 const staggerContainer = {
   hidden: {},
@@ -55,6 +66,9 @@ const staggerContainer = {
 };
 
 const Contact = () => {
+  const [isSending, setIsSending] = useState(false);
+  const [status, setStatus] = useState(null);
+
   const {
     register,
     handleSubmit,
@@ -71,14 +85,51 @@ const Contact = () => {
     },
   });
 
-  const onSubmit = (data) => {
-    console.log("Contact Form Data:", data);
+  const onSubmit = async (data) => {
+    setIsSending(true);
+    setStatus(null);
 
-    // Connect your backend or email service here.
-    // The form is validated, but this does not send an email yet.
+    try {
+      await emailjs.send(
+        import.meta.env.VITE_EMAILJS_SERVICE_ID,
+        import.meta.env.VITE_EMAILJS_TEMPLATE_ID,
+        {
+          from_name: `${data.firstName} ${data.lastName}`,
+          from_email: data.email,
+          service: data.service,
+          message: data.message,
+        },
+        {
+          publicKey: import.meta.env.VITE_EMAILJS_PUBLIC_KEY,
+        },
+      );
 
-    reset();
+      setStatus({
+        type: "success",
+        message: "Your message has been sent successfully!",
+      });
+
+      reset();
+    } catch (error) {
+      console.error("EmailJS Error:", error);
+      setStatus({
+        type: "error",
+        message: "Your message could not be sent. Please try again.",
+      });
+    } finally {
+      setIsSending(false);
+    }
   };
+
+  useEffect(() => {
+    if (!status) return;
+
+    const timer = setTimeout(() => {
+      setStatus(null);
+    }, 2000);
+
+    return () => clearTimeout(timer);
+  }, [status]);
 
   const inputStyle =
     "w-full h-[42px] px-3 rounded-md bg-[#234D3D] border border-[#315746] text-white text-xs placeholder:text-[#F5F1E9] outline-none focus:border-[#91A69A] transition duration-300";
@@ -91,8 +142,6 @@ const Contact = () => {
       className="w-full bg-[#194333] px-5 py-16 md:px-12 md:py-20 lg:px-15 lg:py-10 overflow-hidden"
     >
       <div className="mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-1 items-start">
-
-        {/* LEFT CONTENT */}
         <motion.div
           variants={staggerContainer}
           initial="hidden"
@@ -120,66 +169,33 @@ const Contact = () => {
             variants={staggerContainer}
             className="flex flex-col gap-4 mt-8"
           >
-            {/* PHONE */}
-            <motion.div
-              variants={fadeUp}
-              className="flex items-center gap-3"
-            >
-              <div className="w-10 h-10 rounded-full bg-[#F5F1E9] flex items-center justify-center shrink-0">
-                <FaPhone className="text-[#194333] text-sm" />
-              </div>
+            {contactItems.map((item, index) => (
+              <motion.a
+                key={index}
+                href={item.link}
+                target="_blank"
+                rel="noopener noreferrer"
+                variants={fadeUp}
+                className="flex items-center gap-3 p-3 rounded-md  shadow-sm border border-transparent hover:border-white/30 hover:shadow hover:cursor-pointer transition-all duration-300"
+              >
+                <div className="w-10 h-10 rounded-full bg-[#F5F1E9] flex items-center justify-center shrink-0 text-[#194333] text-sm">
+                  {item.icon}
+                </div>
 
-              <div>
-                <p className="text-[#91A69A] text-[14px] uppercase">
-                  PHONE
-                </p>
-                <p className="text-[#F5F1E9] text-[15px]">
-                  +2348118785193
-                </p>
-              </div>
-            </motion.div>
+                <div>
+                  <p className="text-[#91A69A] text-[14px] uppercase">
+                    {item.label}
+                  </p>
 
-            {/* EMAIL */}
-            <motion.div
-              variants={fadeUp}
-              className="flex items-center gap-3"
-            >
-              <div className="w-10 h-10 rounded-full bg-[#F5F1E9] flex items-center justify-center shrink-0">
-                <FaEnvelope className="text-[#194333] text-sm" />
-              </div>
-
-              <div>
-                <p className="text-[#91A69A] text-[14px] uppercase">
-                  EMAIL
-                </p>
-                <p className="text-[#F5F1E9] text-[15px] break-all">
-                  whitequeenprecious1@gmail.com
-                </p>
-              </div>
-            </motion.div>
-
-            {/* ADDRESS */}
-            <motion.div
-              variants={fadeUp}
-              className="flex items-center gap-3"
-            >
-              <div className="w-10 h-10 rounded-full bg-[#F5F1E9] flex items-center justify-center shrink-0">
-                <FaLocationDot className="text-[#194333] text-sm" />
-              </div>
-
-              <div>
-                <p className="text-[#91A69A] text-[14px] uppercase">
-                  ADDRESS
-                </p>
-                <p className="text-[#F5F1E9] text-[15px]">
-                  Your Location
-                </p>
-              </div>
-            </motion.div>
+                  <p className="text-[#F5F1E9] text-[15px] break-all">
+                    {item.value}
+                  </p>
+                </div>
+              </motion.a>
+            ))}
           </motion.div>
         </motion.div>
 
-        {/* RIGHT FORM */}
         <motion.div
           initial={{ opacity: 0, y: 50 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -202,7 +218,6 @@ const Contact = () => {
             noValidate
             className="flex flex-col gap-6"
           >
-            {/* FIRST AND LAST NAME */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
                 <input
@@ -210,14 +225,12 @@ const Contact = () => {
                   placeholder="Your first name"
                   {...register("firstName")}
                   className={`${inputStyle} ${
-                    errors.firstName ? "border-red-400" : ""
+                    errors.firstName ? "border-red-500" : ""
                   }`}
                 />
 
                 {errors.firstName && (
-                  <p className={errorStyle}>
-                    {errors.firstName.message}
-                  </p>
+                  <p className={errorStyle}>{errors.firstName.message}</p>
                 )}
               </div>
 
@@ -227,42 +240,36 @@ const Contact = () => {
                   placeholder="Your last name"
                   {...register("lastName")}
                   className={`${inputStyle} ${
-                    errors.lastName ? "border-red-400" : ""
+                    errors.lastName ? "border-red-500" : ""
                   }`}
                 />
 
                 {errors.lastName && (
-                  <p className={errorStyle}>
-                    {errors.lastName.message}
-                  </p>
+                  <p className={errorStyle}>{errors.lastName.message}</p>
                 )}
               </div>
             </div>
 
-            {/* EMAIL */}
             <div>
               <input
                 type="email"
                 placeholder="you@company.com"
                 {...register("email")}
                 className={`${inputStyle} ${
-                  errors.email ? "border-red-400" : ""
+                  errors.email ? "border-red-500" : ""
                 }`}
               />
 
               {errors.email && (
-                <p className={errorStyle}>
-                  {errors.email.message}
-                </p>
+                <p className={errorStyle}>{errors.email.message}</p>
               )}
             </div>
 
-            {/* SERVICE */}
             <div>
               <select
                 {...register("service")}
                 className={`${inputStyle} ${
-                  errors.service ? "border-red-400" : ""
+                  errors.service ? "border-red-500" : ""
                 }`}
               >
                 <option value="" disabled>
@@ -277,39 +284,54 @@ const Contact = () => {
               </select>
 
               {errors.service && (
-                <p className={errorStyle}>
-                  {errors.service.message}
-                </p>
+                <p className={errorStyle}>{errors.service.message}</p>
               )}
             </div>
 
-            {/* MESSAGE */}
             <div>
               <textarea
                 rows={4}
                 placeholder="A few details about your goals, timeline, and project..."
                 {...register("message")}
                 className={`w-full min-h-[100px] px-3 py-3 rounded-lg bg-[#234D3D] border border-[#315746] text-white text-xs placeholder:text-[#F5F1E9] outline-none resize-none focus:border-[#91A69A] transition ${
-                  errors.message ? "border-red-400" : ""
+                  errors.message ? "border-red-500" : ""
                 }`}
               />
 
               {errors.message && (
-                <p className={errorStyle}>
-                  {errors.message.message}
-                </p>
+                <p className={errorStyle}>{errors.message.message}</p>
               )}
             </div>
 
-            {/* SUBMIT BUTTON */}
+            {status && (
+              <div
+                role="status"
+                aria-live="polite"
+                className="fixed bottom-5 right-5 z-50 flex w-fit max-w-[calc(100vw-40px)] items-center gap-2.5 rounded-lg bg-white px-4 py-3 shadow-lg"
+              >
+                <span
+                  className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-xs font-bold text-white ${
+                    status.type === "success" ? "bg-[#171717]" : "bg-red-500"
+                  }`}
+                >
+                  {status.type === "success" ? "✓" : "!"}
+                </span>
+
+                <p className="text-sm font-medium text-gray-800">
+                  {status.message}
+                </p>
+              </div>
+            )}
+
             <motion.button
               type="submit"
-              whileHover={{ scale: 1.02 }}
-              whileTap={{ scale: 0.97 }}
+              disabled={isSending}
+              whileHover={{ scale: isSending ? 1 : 1.02 }}
+              whileTap={{ scale: isSending ? 1 : 0.97 }}
               transition={{ duration: 0.2 }}
-              className="w-full h-11 rounded-md bg-[#F5F1E9] text-[#194333] text-[18px] font-semibold hover:bg-white transition duration-300"
+              className="w-full h-11 rounded-md bg-[#F5F1E9] text-[#194333] text-[18px] font-semibold hover:bg-white transition duration-300 disabled:opacity-60 disabled:cursor-not-allowed"
             >
-              Send message
+              {isSending ? "Sending..." : "Send message"}
             </motion.button>
           </form>
         </motion.div>
