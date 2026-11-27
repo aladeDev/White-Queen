@@ -97,7 +97,6 @@ const Home = () => {
             digital experiences.
           </motion.p>
 
-          {/* Tactile Spring CTA Buttons */}
           <motion.div
             variants={fadeUpVariants}
             className="flex flex-col sm:flex-row items-center justify-center gap-4 w-full"

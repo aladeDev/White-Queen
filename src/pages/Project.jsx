@@ -31,7 +31,7 @@ const processes = [
   {
     number: "1",
     title: "Research",
-    description:
+    description:    
       "I start by understanding the users, their needs, pain points, goals, and the problem we're trying to solve.",
   },
   {
@@ -109,7 +109,7 @@ const Project = () => {
           >
             <motion.p
               variants={fadeUpVariants}
-              className="text-[8px] tracking-[2px] text-white/30 uppercase mb-1"
+              className="text-[8px] hidden lg:text-sm lg:block tracking-[2px] text-white/30 uppercase mb-1"
             >
               THE HUMAN SIDE
             </motion.p>

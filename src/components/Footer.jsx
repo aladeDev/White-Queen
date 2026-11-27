@@ -4,9 +4,7 @@ import assets from "../assets/assets";
 const Footer = () => {
   return (
     <footer className="w-full bg-[#1b1815] text-[#e8e4df]">
-      {/* Top Section */}
       <div className="flex flex-col items-center justify-between gap-5 border-b border-[#77716a] px-5 py-7 sm:flex-row sm:items-start sm:px-[5%] sm:py-7">
-        {/* Brand */}
         <div className="flex flex-col items-center gap-2 sm:items-start">
           <img
             src={assets.whiteQurren}
