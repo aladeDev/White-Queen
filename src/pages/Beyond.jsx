@@ -75,14 +75,14 @@ const testimonials = [
     quote:
       "Her combination of design sensibility and QA rigour is rare. She catches issues that slip past engineers, and her attention to the human detail of every flow is exceptional.",
     name: "Adeleke Favour",
-    role: "Developer, Pinnacle",
+    role: "Developer, Pineleaf",
     initial: "A",
   },
   {
     quote:
       "What sets Whitequeen apart is that her work feels alive — there's a personality and intention behind every decision that I've never seen in a standard portfolio hire.",
     name: "Farinde Reuben",
-    role: "Manager, Sunweave",
+    role: "Manager, Sunmence",
     initial: "F",
   },
 ];

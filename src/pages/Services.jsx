@@ -96,7 +96,10 @@ const Services = () => {
   };
 
   return (
-    <section className="relative min-h-screen w-full bg-[#f7f4ed] text-[#211e1a] px-5 sm:px-8 md:px-12 lg:px-16 py-10 md:py-12 overflow-hidden">
+    <section
+      id="services"
+      className="relative min-h-screen w-full bg-[#f7f4ed] text-[#211e1a] px-5  md:px-12 lg:px-16 py-10 md:py-12 overflow-hidden"
+    >
       <div className="max-w-[1200px] mx-auto">
         <motion.div
           variants={containerVariants}
